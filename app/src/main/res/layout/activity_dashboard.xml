@@ -50,6 +50,9 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:src="@mipmap/ic_launcher"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="4dp"
                 app:civ_border_color="#FFFFFF"
                 app:civ_border_width="2dp" />
 
@@ -282,7 +285,6 @@
     </ScrollView>
 
     <!-- Bottom navigation bar -->
-    <!-- Bottom navigation bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="60dp"
@@ -298,19 +300,19 @@
             android:gravity="center"
             android:text="🏠 Home"
             android:textColor="#1565C0"
-            android:textSize="12sp"
+            android:textSize="10sp"
             android:contentDescription="Home"/>
 
         <TextView
-            android:id="@+id/navQuiz"
+            android:id="@+id/navHistory"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="📝 Quiz"
+            android:text="📋 History"
             android:textColor="#757575"
-            android:textSize="12sp"
-            android:contentDescription="Quiz"/>
+            android:textSize="10sp"
+            android:contentDescription="History"/>
 
         <TextView
             android:id="@+id/navFlashcards"
@@ -318,10 +320,32 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="🃏 Flashcards"
+            android:text="🃏 Cards"
             android:textColor="#757575"
-            android:textSize="12sp"
+            android:textSize="10sp"
             android:contentDescription="Flashcards"/>
+
+        <TextView
+            android:id="@+id/navProfile"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="👤 Profile"
+            android:textColor="#757575"
+            android:textSize="10sp"
+            android:contentDescription="Profile"/>
+
+        <TextView
+            android:id="@+id/navUpgrade"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="⭐ Upgrade"
+            android:textColor="#757575"
+            android:textSize="10sp"
+            android:contentDescription="Upgrade account"/>
 
         <TextView
             android:id="@+id/navLogout"
@@ -331,7 +355,7 @@
             android:gravity="center"
             android:text="🚪 Logout"
             android:textColor="#D32F2F"
-            android:textSize="12sp"
+            android:textSize="10sp"
             android:contentDescription="Logout"/>
 
     </LinearLayout>

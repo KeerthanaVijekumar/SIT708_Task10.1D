@@ -7,16 +7,22 @@ import android.view.animation.AnimationUtils;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import de.hdodenhof.circleimageview.CircleImageView;
 import com.keerthana.learningassistant.LoginActivity;
 import com.keerthana.learningassistant.R;
 import com.keerthana.learningassistant.ui.flashcards.FlashcardsActivity;
 import com.keerthana.learningassistant.ui.quiz.QuizActivity;
+import com.keerthana.learningassistant.ui.profile.ProfileActivity;
+import com.keerthana.learningassistant.ui.history.HistoryActivity;
+import com.keerthana.learningassistant.ui.upgrade.UpgradeActivity;
 
 public class DashboardActivity extends AppCompatActivity {
 
     private TextView tvUsername;
     private Button btnStartMaths, btnStartReasoning, btnFlashcards;
-    private TextView navHome, navQuiz, navFlashcards, navLogout;
+    private TextView navHome, navHistory, navFlashcards,
+            navProfile, navUpgrade, navLogout;
+    private CircleImageView ivProfile;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,9 +37,12 @@ public class DashboardActivity extends AppCompatActivity {
         btnStartReasoning = findViewById(R.id.btnStartReasoning);
         btnFlashcards = findViewById(R.id.btnFlashcards);
         navHome = findViewById(R.id.navHome);
-        navQuiz = findViewById(R.id.navQuiz);
+        navHistory = findViewById(R.id.navHistory);
         navFlashcards = findViewById(R.id.navFlashcards);
+        navProfile = findViewById(R.id.navProfile);
+        navUpgrade = findViewById(R.id.navUpgrade);
         navLogout = findViewById(R.id.navLogout);
+        ivProfile = findViewById(R.id.ivProfile);
 
         tvUsername.setText(username);
 
@@ -45,6 +54,14 @@ public class DashboardActivity extends AppCompatActivity {
         findViewById(R.id.cardTask3).startAnimation(
                 AnimationUtils.loadAnimation(this, android.R.anim.fade_in));
 
+        // Profile picture tap
+        ivProfile.setOnClickListener(v -> {
+            startActivity(new Intent(this, ProfileActivity.class));
+            overridePendingTransition(android.R.anim.slide_in_left,
+                    android.R.anim.slide_out_right);
+        });
+
+        // Start Maths quiz
         btnStartMaths.setOnClickListener(v -> {
             Intent intent = new Intent(this, QuizActivity.class);
             intent.putExtra("quizTopic", "Mathematics");
@@ -53,6 +70,7 @@ public class DashboardActivity extends AppCompatActivity {
                     android.R.anim.slide_out_right);
         });
 
+        // Start Reasoning quiz
         btnStartReasoning.setOnClickListener(v -> {
             Intent intent = new Intent(this, QuizActivity.class);
             intent.putExtra("quizTopic", "Reasoning");
@@ -61,16 +79,22 @@ public class DashboardActivity extends AppCompatActivity {
                     android.R.anim.slide_out_right);
         });
 
+        // Flashcards
         btnFlashcards.setOnClickListener(v -> {
             startActivity(new Intent(this, FlashcardsActivity.class));
             overridePendingTransition(android.R.anim.slide_in_left,
                     android.R.anim.slide_out_right);
         });
 
-        navQuiz.setOnClickListener(v -> {
-            Intent intent = new Intent(this, QuizActivity.class);
-            intent.putExtra("quizTopic", "Mathematics");
-            startActivity(intent);
+        // Bottom nav
+        navProfile.setOnClickListener(v -> {
+            startActivity(new Intent(this, ProfileActivity.class));
+            overridePendingTransition(android.R.anim.slide_in_left,
+                    android.R.anim.slide_out_right);
+        });
+
+        navHistory.setOnClickListener(v -> {
+            startActivity(new Intent(this, HistoryActivity.class));
             overridePendingTransition(android.R.anim.slide_in_left,
                     android.R.anim.slide_out_right);
         });
@@ -81,7 +105,13 @@ public class DashboardActivity extends AppCompatActivity {
                     android.R.anim.slide_out_right);
         });
 
-        // Logout - clear session and go back to login
+        navUpgrade.setOnClickListener(v -> {
+            startActivity(new Intent(this, UpgradeActivity.class));
+            overridePendingTransition(android.R.anim.slide_in_left,
+                    android.R.anim.slide_out_right);
+        });
+
+        // Logout
         navLogout.setOnClickListener(v -> {
             SharedPreferences.Editor editor = prefs.edit();
             editor.clear();
@@ -95,7 +125,6 @@ public class DashboardActivity extends AppCompatActivity {
         });
     }
 
-    // Prevent going back to login once logged in
     @Override
     public void onBackPressed() {
         moveTaskToBack(true);

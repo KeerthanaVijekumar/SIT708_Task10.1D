@@ -38,6 +38,15 @@
         <activity android:name=".ui.flashcards.FlashcardsActivity"
             android:exported="false"/>
 
+        <activity android:name=".ui.profile.ProfileActivity"
+            android:exported="false"/>
+
+        <activity android:name=".ui.history.HistoryActivity"
+            android:exported="false"/>
+
+        <activity android:name=".ui.upgrade.UpgradeActivity"
+            android:exported="false"/>
+
     </application>
 
 </manifest>
